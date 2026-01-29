@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX ROOM // THE FUTURE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;900&family=Outfit:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #fbfbfd;
+            --accent: #ff4500; /* Apple Watch Ultra Orange */
+            --text: #000000;
+            --text-dim: #86868b;
+            --border: rgba(0,0,0,0.08);
+            --font-main: 'Inter', sans-serif;
+            --font-head: 'Outfit', sans-serif;
+        }
+
+        /* --- Global Setup --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { background: var(--bg); color: var(--text); font-family: var(--font-main); overflow-x: hidden; }
+
+        /* --- Floating Apple-Style Nav --- */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 50px;
+            background: rgba(255,255,255,0.8); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border); z-index: 1000;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .nav-inner { width: 100%; max-width: 1100px; padding: 0 20px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; }
+        .nav-inner a { text-decoration: none; color: var(--text-dim); transition: 0.3s; }
+        .nav-inner a:hover { color: #000; }
+
+        /* --- Hero: Massive Clean Typography --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center;
+            background: radial-gradient(circle at center, #fff 0%, #f5f5f7 100%);
+            padding: 0 20px;
+        }
+        .hero h1 { font-family: var(--font-head); font-size: clamp(3rem, 15vw, 10rem); line-height: 0.85; letter-spacing: -0.05em; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { margin-top: 30px; font-size: clamp(1rem, 2vw, 1.4rem); color: var(--text-dim); max-width: 600px; font-weight: 500; }
+
+        /* --- Interactive Glass Elements Section --- */
+        .specs-section { padding: 100px 5%; display: flex; flex-direction: column; align-items: center; }
+        
+        /* Floating Element - Tag Style */
+        .spec-tag {
+            display: inline-block; padding: 10px 25px; background: var(--surface);
+            border: 1px solid var(--border); border-radius: 100px;
+            font-size: 0.7rem; font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+        }
+
+        /* Bento Grid 2.0 */
+        .bento-grid {
+            max-width: 1200px; width: 100%;
+            display: grid; grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: 280px; gap: 24px; margin-top: 40px;
+        }
+
+        .glass-card {
+            background: var(--surface); border-radius: 35px;
+            border: 1px solid var(--border); padding: 40px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .glass-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 30px 60px rgba(0,0,0,0.06); border-color: #000; }
+
+        .c-8 { grid-column: span 8; }
+        .c-4 { grid-column: span 4; }
+        .c-12 { grid-column: span 12; }
+
+        .glass-card h2 { font-family: var(--font-head); font-size: 2.2rem; line-height: 1; }
+        .glass-card p { color: var(--text-dim); font-size: 1.1rem; margin-top: 15px; }
+
+        /* Icon/Element Style */
+        .icon-box { 
+            width: 60px; height: 60px; background: #fff; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid var(--border); margin-bottom: 20px;
+        }
+
+        /* --- Call to Action (The Final Element) --- */
+        .final-cta {
+            padding: 150px 20px; text-align: center;
+            background: #000; color: #fff;
+        }
+        .final-cta h2 { font-family: var(--font-head); font-size: clamp(3rem, 10vw, 6rem); margin-bottom: 50px; letter-spacing: -0.03em; }
+        .btn-apple {
+            background: #fff; color: #000; padding: 22px 60px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 1.1rem;
+            transition: 0.3s; display: inline-block;
+        }
+        .btn-apple:hover { background: var(--accent); color: #fff; transform: scale(1.1); }
+
+        /* --- Mobile Responsiveness (Pure Fluid) --- */
+        @media (max-width: 900px) {
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+            .c-8, .c-4, .c-12 { grid-column: span 1; min-height: 300px; }
+            .hero h1 { font-size: 5rem; }
+            .nav-inner { justify-content: center; }
+            .nav-hide { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" style="color:#000; font-weight:800; font-size: 14px;">APEX ROOM</a>
+            <div style="display: flex; gap: 30px;" class="nav-hide">
+                <a href="#about">STATIONS</a>
+                <a href="https://www.instagram.com/theapex_room">INSTAGRAM</a>
+                <a href="mailto:apexroom2025@gmail.com">BOOKING</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="spec-tag" style="background:#fff;">Indirapuram Node Active</div>
+        <h1>THE<span>.</span><br>BEYOND</h1>
+        <p>A minimalist sanctuary for high-performance gaming. Built with the precision of a pro-grade tool.</p>
+    </header>
+
+    <section class="specs-section" id="about">
+        <span class="spec-tag">System Deployment</span>
+        
+        <div class="bento-grid">
+            <div class="glass-card c-8">
+                <div class="icon-box">🎮</div>
+                <div>
+                    <h2>PS5 Pro.<br>Optimized.</h2>
+                    <p>4K high-fidelity gaming with zero-refresh stutter. The elite standard for Indirapuram.</p>
+                </div>
+            </div>
+
+            <div class="glass-card c-4" style="background: #000; border: none; color: #fff;">
+                <div class="spec-tag" style="color:var(--accent); border:none; padding:0;">0.1 MS</div>
+                <h2>Zero.<br>Lag.</h2>
+                <p style="color: #666;">Ultra-low input latency for competitive mastery.</p>
+            </div>
+
+            <div class="glass-card c-4">
+                <div class="icon-box">🏎️</div>
+                <h2>Sim<br>Racing.</h2>
+                <p>Direct-drive precision meeting Apple-standard ergonomics.</p>
+            </div>
+
+            <div class="glass-card c-8" style="background: url('https://images.unsplash.com/photo-1600861194942-f883de0dfe96?q=80&w=1200') center/cover;">
+                </div>
+
+            <div class="glass-card c-12" style="flex-direction: row; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px;">
+                    <div class="icon-box">📺</div>
+                    <h2>150" Cinema Suite.</h2>
+                    <p>Experience local multiplayer and tournaments on Indirapuram's largest private screen.</p>
+                </div>
+                <div style="font-family: var(--font-head); font-size: 6rem; opacity: 0.05;" class="nav-hide">ULTRA</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <h2>Ready for the Apex?</h2>
+        <a href="mailto:apexroom2025@gmail.com" class="btn-apple">Initialize Booking</a>
+        <div style="margin-top: 60px; font-size: 0.8rem; opacity: 0.4; letter-spacing: 3px;">INDIRAPURAM, GHAZIABAD // UP</div>
+    </section>
+
+    <script>
+        // --- Smooth Reveal Animation for Elements ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0) scale(1)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card, .spec-tag, h1').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(40px) scale(0.98)";
+            el.style.transition = "all 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
